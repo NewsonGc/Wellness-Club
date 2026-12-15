@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSVP for Events - Health & Wellness Club</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="main.css">
+    <style>
+         /* body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }  */
+
+        /* h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--green-primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--green-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background-color: var(--blue-calm);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--blue-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            transition: transform 0.3s ease;
+        } */
+
+        .rsvp-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .event-details {
+            padding: 1.5rem;
+        }
+
+        .event-img {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .event-date {
+            display: inline-block;
+            background: var(--orange-energy);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .rsvp-form {
+            padding: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--blue-calm);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .guests-container {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+        }
+
+        .guest-entry {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .remove-guest {
+            background: var(--orange-energy);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .add-guest {
+            background: var(--green-primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+        .confirmation {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .confirmation i {
+            font-size: 4rem;
+            color: var(--green-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .event-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .event-card {
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            color: var(--blue-calm);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-button i {
+            margin-right: 0.5rem;
+        }
+
+        @media (max-width: 992px) {
+            .rsvp-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .guest-entry {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .btn {
+                padding: 10px 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-heartbeat"></i>
+                Wellness Club
+            </a>
+            
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="membership.html" class="nav-link">Membership</a></li>
+                <li><a href="event.html" class="nav-link">Events</a></li>
+                <li><a href="service.html" class="nav-link">Services</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="testimonials.html" class="nav-link">Testimonials</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- Event Listing View -->
+        <div id="event-listing">
+            
+            <div class="section-title">
+                <h2>Upcoming Events</h2>
+                <p>Select an event to RSVP</p>
+            </div>
+            
+            <div class="event-list">
+                <div class="glass-card event-card" onclick="showRSVPForm('event1')">
+                    <div class="event-date">Oct 15, 2023 | 6:00 PM</div>
+                    <h3>Yoga for Stress Relief</h3>
+                    <p>Join us for a relaxing yoga session focused on reducing stress and improving mental clarity during midterms.</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Campus Recreation Center, Yoga Studio</p>
+                    <p><i class="fas fa-users"></i> 23 people attending</p>
+                </div>
+                
+                <div class="glass-card event-card" onclick="showRSVPForm('event2')">
+                    <div class="event-date">Oct 22, 2023 | 7:00 PM</div>
+                    <h3>Nutrition Workshop</h3>
+                    <p>Learn how to fuel your body for optimal academic performance with our nutrition expert, Dr. Emily Roberts.</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Health Sciences Building, Room 204</p>
+                    <p><i class="fas fa-users"></i> 42 people attending</p>
+                </div>
+                
+                <div class="glass-card event-card" onclick="showRSVPForm('event3')">
+                    <div class="event-date">Nov 5, 2023 | 10:00 AM</div>
+                    <h3>Mindfulness Meditation</h3>
+                    <p>Start your Sunday with guided meditation and mindfulness practices to prepare for the week ahead.</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Zen Garden (Behind Library)</p>
+                    <p><i class="fas fa-users"></i> 18 people attending</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- RSVP Form View (Initially Hidden) -->
+        <div id="rsvp-view" style="display: none;">
+            <a href="#" class="back-button" onclick="showEventListing()">
+                <i class="fas fa-arrow-left"></i> Back to Events
+            </a>
+            
+            <div class="rsvp-container">
+                <div class="glass-card event-details">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Event Image" class="event-img" id="event-image">
+                    <div class="event-date" id="event-date">Oct 15, 2023 | 6:00 PM</div>
+                    <h2 id="event-title">Yoga for Stress Relief</h2>
+                    <p id="event-description">Join us for a relaxing yoga session focused on reducing stress and improving mental clarity during midterms.</p>
+                    <p><i class="fas fa-map-marker-alt"></i> <span id="event-location">Campus Recreation Center, Yoga Studio</span></p>
+                    <p><i class="fas fa-users"></i> <span id="event-attendance">23</span> people attending</p>
+                    <div style="margin-top: 1.5rem;">
+                        <h4>What to Bring:</h4>
+                        <ul>
+                            <li>Yoga mat</li>
+                            <li>Water bottle</li>
+                            <li>Comfortable clothing</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="glass-card rsvp-form">
+                    <h3>RSVP for this Event</h3>
+                    <form id="rsvp-form">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Full Name</label>
+                            <input type="text" id="name" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" id="email" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="student-id" class="form-label">Student ID</label>
+                            <input type="text" id="student-id" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="attendance" class="form-label">Attendance Status</label>
+                            <select id="attendance" class="form-select" required>
+                                <option value="">Select an option</option>
+                                <option value="yes">Yes, I'll be there!</option>
+                                <option value="maybe">Maybe / Not sure yet</option>
+                                <option value="no">Sorry, can't make it</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="guests" class="form-label">Number of Guests</label>
+                            <select id="guests" class="form-select" onchange="toggleGuestsContainer()">
+                                <option value="0">No guests</option>
+                                <option value="1">1 guest</option>
+                                <option value="2">2 guests</option>
+                                <option value="3">3 guests</option>
+                            </select>
+                        </div>
+                        
+                        <div id="guests-container" class="guests-container" style="display: none;">
+                            <h4>Guest Information</h4>
+                            <div id="guest-entries">
+                                <!-- Guest fields will be added here dynamically -->
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dietary" class="form-label">Dietary Restrictions (if applicable)</label>
+                            <textarea id="dietary" class="form-textarea" placeholder="List any dietary restrictions or allergies..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="questions" class="form-label">Questions or Comments</label>
+                            <textarea id="questions" class="form-textarea" placeholder="Any questions or special requests..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit RSVP</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Confirmation View (Initially Hidden) -->
+        <div id="confirmation-view" style="display: none;">
+            <div class="glass-card confirmation">
+                <i class="fas fa-check-circle"></i>
+                <h2>Thank You for Your RSVP!</h2>
+                <p>We've sent a confirmation email to <span id="confirm-email">user@example.com</span></p>
+                <p>Your registration details:</p>
+                <div class="confirmation-details" style="text-align: left; max-width: 400px; margin: 1.5rem auto;">
+                    <p><strong>Event:</strong> <span id="confirm-event">Yoga for Stress Relief</span></p>
+                    <p><strong>Date & Time:</strong> <span id="confirm-date">Oct 15, 2023 | 6:00 PM</span></p>
+                    <p><strong>Location:</strong> <span id="confirm-location">Campus Recreation Center, Yoga Studio</span></p>
+                    <p><strong>Attendees:</strong> <span id="confirm-attendees">1 (plus 2 guests)</span></p>
+                </div>
+                <p>We're looking forward to seeing you at the event!</p>
+                <div style="margin-top: 2rem;">
+                    <button class="btn btn-secondary" onclick="showEventListing()">Back to Events</button>
+                    <button class="btn btn-primary" onclick="addToCalendar()">Add to Calendar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div>
+                <a href="#" class="footer-logo">
+                    <i class="fas fa-heartbeat"></i>
+                    Wellness Club
+                </a>
+                <p>Promoting health and wellness for university students since 2015.</p>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="https://x.com/" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.linkedin.com/" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="membership.html">Membership</a></li>
+                    <li><a href="event.html">Events</a></li>
+                    <li><a href="service.html">Services</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4>Contact Info</h4>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i> Student Union Building, Room 304</li>
+                    <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                    <li><i class="fas fa-envelope"></i> wellness@university.edu</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="container copyright">
+            <p>&copy; 2023 University Health & Wellness Club. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        //hamburger
+        // Mobile navigation toggle
+        document.getElementById('hamburger').addEventListener('click', function() {
+            document.getElementById('nav-menu').classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav-menu').classList.remove('active');
+            });
+        });
+        
+        // Event data
+        const events = {
+            event1: {
+                title: "Yoga for Stress Relief",
+                date: "Oct 15, 2023 | 6:00 PM",
+                description: "Join us for a relaxing yoga session focused on reducing stress and improving mental clarity during midterms.",
+                location: "Campus Recreation Center, Yoga Studio",
+                image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                attendance: 23
+            },
+            event2: {
+                title: "Nutrition Workshop",
+                date: "Oct 22, 2023 | 7:00 PM",
+                description: "Learn how to fuel your body for optimal academic performance with our nutrition expert, Dr. Emily Roberts.",
+                location: "Health Sciences Building, Room 204",
+                image: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                attendance: 42
+            },
+            event3: {
+                title: "Mindfulness Meditation",
+                date: "Nov 5, 2023 | 10:00 AM",
+                description: "Start your Sunday with guided meditation and mindfulness practices to prepare for the week ahead.",
+                location: "Zen Garden (Behind Library)",
+                image: "https://images.unsplash.com/photo-1534258936925-c58bed479fcb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                attendance: 18
+            }
+        };
+        
+        let currentEvent = null;
+        
+        // Show RSVP form for a specific event
+        function showRSVPForm(eventId) {
+            currentEvent = eventId;
+            
+            // Update event details in the form
+            const event = events[eventId];
+            document.getElementById('event-title').textContent = event.title;
+            document.getElementById('event-date').textContent = event.date;
+            document.getElementById('event-description').textContent = event.description;
+            document.getElementById('event-location').textContent = event.location;
+            document.getElementById('event-image').src = event.image;
+            document.getElementById('event-attendance').textContent = event.attendance;
+            
+            // Show RSVP view, hide event listing
+            document.getElementById('event-listing').style.display = 'none';
+            document.getElementById('rsvp-view').style.display = 'block';
+            document.getElementById('confirmation-view').style.display = 'none';
+        }
+        
+        // Show event listing
+        function showEventListing() {
+            document.getElementById('event-listing').style.display = 'block';
+            document.getElementById('rsvp-view').style.display = 'none';
+            document.getElementById('confirmation-view').style.display = 'none';
+        }
+        
+        // Show confirmation view
+        function showConfirmation() {
+            // Update confirmation details
+            const event = events[currentEvent];
+            document.getElementById('confirm-event').textContent = event.title;
+            document.getElementById('confirm-date').textContent = event.date;
+            document.getElementById('confirm-location').textContent = event.location;
+            document.getElementById('confirm-email').textContent = document.getElementById('email').value;
+            
+            const guestCount = document.getElementById('guests').value;
+            document.getElementById('confirm-attendees').textContent = 
+                `1 (plus ${guestCount} ${guestCount == 1 ? 'guest' : 'guests'})`;
+            
+            // Show confirmation view, hide others
+            document.getElementById('event-listing').style.display = 'none';
+            document.getElementById('rsvp-view').style.display = 'none';
+            document.getElementById('confirmation-view').style.display = 'block';
+        }
+        
+        // Toggle guests container based on selection
+        function toggleGuestsContainer() {
+            const guestCount = document.getElementById('guests').value;
+            const container = document.getElementById('guests-container');
+            const guestEntries = document.getElementById('guest-entries');
+            
+            if (guestCount > 0) {
+                container.style.display = 'block';
+                
+                // Clear existing guest fields
+                guestEntries.innerHTML = '';
+                
+                // Add guest fields based on selection
+                for (let i = 1; i <= guestCount; i++) {
+                    const guestEntry = document.createElement('div');
+                    guestEntry.className = 'guest-entry';
+                    guestEntry.innerHTML = `
+                        <div style="flex: 1;">
+                            <label class="form-label">Guest ${i} Name</label>
+                            <input type="text" class="form-input" required>
+                        </div>
+                        <button type="button" class="remove-guest" onclick="removeGuest(this)">×</button>
+                    `;
+                    guestEntries.appendChild(guestEntry);
+                }
+            } else {
+                container.style.display = 'none';
+            }
+        }
+        
+        // Remove guest entry
+        function removeGuest(button) {
+            const guestEntry = button.parentElement;
+            guestEntry.remove();
+            
+            // Update guest count selector
+            const guestEntries = document.getElementById('guest-entries');
+            const newCount = guestEntries.children.length;
+            document.getElementById('guests').value = newCount;
+            
+            // If no guests left, hide the container
+            if (newCount === 0) {
+                document.getElementById('guests-container').style.display = 'none';
+            }
+            
+            // Renumber the remaining guests
+            const guestLabels = guestEntries.querySelectorAll('.form-label');
+            guestLabels.forEach((label, index) => {
+                label.textContent = `Guest ${index + 1} Name`;
+            });
+        }
+        
+        // Add to calendar function
+        function addToCalendar() {
+            alert('Added to your calendar! We\'ll also send you a reminder email before the event.');
+        }
+        
+        // Form submission handler
+        document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showConfirmation();
+        });
+        
+        // Initialize page
+        showEventListing();
+    </script>
+</body>
+</html>

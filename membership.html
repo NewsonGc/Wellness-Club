@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Benefits - Health & Wellness Club</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="main.css">
+    <style>
+        /* Sections */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--green-primary);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #555;
+        }
+
+        /* Benefits Section */
+        .benefits-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 2rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            color: var(--green-primary);
+            margin-bottom: 1.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover .benefit-icon {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .benefit-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            margin: 3rem 0;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            background: var(--glass-bg);
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .faq-answer {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-answer.active {
+            padding: 1.5rem;
+            max-height: 500px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            margin: 4rem 0;
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.1) 0%, rgba(52, 152, 219, 0.1) 100%);
+        }
+
+        .cta-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Back Button */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            margin: 2rem 0;
+            color: var(--blue-calm);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            color: var(--blue-dark);
+            transform: translateX(-5px);
+        }
+
+        .back-button i {
+            margin-right: 0.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                transition: all 0.5s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                padding: 2rem;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-link {
+                display: block;
+                padding: 1rem;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .benefits-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .cta-section {
+                padding: 3rem 1rem;
+            }
+            
+            .cta-section h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .btn {
+                padding: 10px 22px;
+                font-size: 0.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .glass-card {
+                padding: 1.5rem;
+            }
+            
+            .benefit-icon {
+                font-size: 2.5rem;
+                width: 70px;
+                height: 70px;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span class="logo_text">Wellness Club</span>  
+            </a>
+            
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="membership.html" class="nav-link">Membership</a></li>
+                <li><a href="event.html" class="nav-link">Events</a></li>
+                <li><a href="service.html" class="nav-link">Services</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="testimonials.html" class="nav-link">Testimonials</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container section">
+
+        <div class="section-title">
+            <h2>Membership Benefits</h2>
+            <p>Discover all the advantages of joining our Health & Wellness Club</p>
+        </div>
+        
+        <div class="benefits-container">
+            <div class="glass-card benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h3>Health Improvement</h3>
+                <p>Access to fitness classes, nutrition planning, and wellness workshops to improve your overall health.</p>
+            </div>
+            
+            <div class="glass-card benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Community Support</h3>
+                <p>Join a supportive community of like-minded individuals focused on health and wellness goals.</p>
+            </div>
+            
+            <div class="glass-card benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-dumbbell"></i>
+                </div>
+                <h3>Fitness Resources</h3>
+                <p>Get access to our fitness center, equipment, and expert trainers to guide your fitness journey.</p>
+            </div>
+            
+            <div class="glass-card benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3>Educational Workshops</h3>
+                <p>Learn from health professionals through our regular workshops on nutrition, mental health, and more.</p>
+            </div>
+            
+            <div class="glass-card benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h3>Exclusive Events</h3>
+                <p>Members get priority access to special events, retreats, and wellness challenges.</p>
+            </div>
+            
+            <div class="glass-card benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-tags"></i>
+                </div>
+                <h3>Discounts & Perks</h3>
+                <p>Enjoy discounts on wellness products, supplements, and services from our partners.</p>
+            </div>
+        </div>
+        
+        <div class="section-title">
+            <h2>Frequently Asked Questions</h2>
+            <p>Find answers to common questions about our membership</p>
+        </div>
+        
+        <div class="faq-container">
+            <div class="glass-card faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    What's included in the Basic membership?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Our Basic membership includes access to our weekly newsletter, free workshops, and limited use of facilities during off-peak hours. It's a great way to get familiar with our club before upgrading.</p>
+                </div>
+            </div>
+            
+            <div class="glass-card faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    How do I upgrade my membership?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>You can upgrade your membership at any time by visiting our member portal or speaking with our front desk staff. The difference in price will be prorated based on the time remaining in your current membership period.</p>
+                </div>
+            </div>
+            
+            <div class="glass-card faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Are there any long-term contracts?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>No, we don't believe in locking you into long-term contracts. Our memberships operate on a semester basis, so you can renew or cancel at the end of each semester with no cancellation fees.</p>
+                </div>
+            </div>
+            
+            <div class="glass-card faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Can I freeze my membership?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, we understand that life happens. You can freeze your membership for up to 3 months per year for medical reasons or extended travel. Just provide us with appropriate documentation.</p>
+                </div>
+            </div>
+            
+            <div class="glass-card faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Do you offer student discounts?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! All our membership tiers are already priced with student budgets in mind. We also offer additional discounts during special promotion periods - follow our social media to stay updated.</p>
+                </div>
+            </div>
+            
+            <div class="glass-card faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    How do I cancel my membership?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>You can cancel your membership by submitting a cancellation form at our front desk or through the member portal at least 7 days before your next billing cycle. There are no cancellation fees.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cta-section">
+            <h2>Ready to Join Our Community?</h2>
+            <p>Choose the membership plan that works best for you and start your wellness journey today</p>
+            <a href="registration.html" class="btn btn-primary" style="margin-top: 1.5rem;">
+                Register Now <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div>
+                <a href="#" class="footer-logo">
+                    <i class="fas fa-heartbeat"></i>
+                    Wellness Club
+                </a>
+                <p>Promoting health and wellness for university students since 2015.</p>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="https://x.com/" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.linkedin.com/" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="membership.html">Membership</a></li>
+                    <li><a href="event.html">Events</a></li>
+                    <li><a href="service.html">Services</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4>Contact Info</h4>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i> Student Union Building, Room 304</li>
+                    <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                    <li><i class="fas fa-envelope"></i> wellness@university.edu</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="container copyright">
+            <p>&copy; 2023 University Health & Wellness Club. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle FAQ function
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('i');
+            
+            // Toggle active class
+            answer.classList.toggle('active');
+            
+            // Change icon
+            if (answer.classList.contains('active')) {
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            } else {
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            }
+        }
+        
+        // Mobile navigation toggle
+        document.getElementById('hamburger').addEventListener('click', function() {
+            document.getElementById('nav-menu').classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav-menu').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

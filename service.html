@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Health & Wellness Club</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --green-primary: #2ecc71;
+            --green-dark: #27ae60;
+            --blue-calm: #3498db;
+            --blue-dark: #2980b9;
+            --orange-energy: #e67e22;
+            --orange-dark: #d35400;
+            --white: #ffffff;
+            --gray-light: #f9f9f9;
+            --gray: #95a5a6;
+            --dark: #2c3e50;
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--green-primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--green-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background-color: var(--blue-calm);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--blue-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--green-primary);
+            border-radius: 2px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            margin-top:-40px;
+            margin-right:-25px;
+            margin-left:-25px;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+        header .container {
+        width: 100%;
+        max-width: 100%;
+        padding:  0 30px; /* optional side padding */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--green-primary);
+            margin-right: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-link {
+            margin: 0 1.2rem;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-family: 'Montserrat', sans-serif;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--green-primary);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            text-align: center;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+            color: white;
+            background: linear-gradient(135deg, var(--green-primary) 0%, var(--blue-calm) 100%);
+        }
+
+        .service-card h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .service-cta {
+            margin-top: auto;
+            color: var(--green-primary);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 1rem;
+        }
+
+        .modal.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: translateY(50px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.open .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--gray-light);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--green-primary);
+            color: white;
+        }
+
+        .modal-header {
+            padding: 2rem 2rem 1rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .modal-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            background: linear-gradient(135deg, var(--green-primary) 0%, var(--blue-calm) 100%);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .service-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .service-info h4 {
+            margin-bottom: 1rem;
+            color: var(--green-primary);
+        }
+
+        .service-features {
+            list-style: none;
+        }
+
+        .service-features li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-features i {
+            color: var(--green-primary);
+        }
+
+        .service-schedule {
+            background: var(--gray-light);
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+
+        .instructor {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .instructor-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .modal-footer {
+            padding: 1rem 2rem 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            border-top: 1px solid #eee;
+        }
+
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-logo {
+            color: var(--white);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--green-primary);
+            transform: translateY(-3px);
+        }
+        .footer{
+            margin-left:-40px;
+            margin-right:-40px;
+        }
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--green-primary);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+        }
+
+
+        /* Responsive Design */
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                transition: all 0.5s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                padding: 2rem;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-link {
+                display: block;
+                padding: 1rem;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            .stats-container {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                transition: all 0.5s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                padding: 2rem;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-link {
+                display: block;
+                padding: 1rem;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .modal-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .modal-footer {
+                flex-direction: column;
+            }
+            
+            .modal-footer .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .modal-body {
+                padding: 1.5rem;
+            }
+            
+            .modal-header {
+                padding: 1.5rem 1.5rem 1rem;
+            }
+            
+            .modal-footer {
+                padding: 1rem 1.5rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span class="logo_text">Wellness Club</span>  
+            </a>
+            
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="membership.html" class="nav-link">Membership</a></li>
+                <li><a href="event.html" class="nav-link">Events</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="service.html" class="nav-link">Services</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="testimonials.html" class="nav-link">Testimonials</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Services Section -->
+        <section id="services">
+            <div class="section-title">
+                <h2>Our Services & Programs</h2>
+                <p>Click on any service to learn more and register</p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Fitness Classes -->
+                <div class="glass-card service-card" onclick="openServiceModal('fitness')">
+                    <div class="service-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3>Fitness Classes</h3>
+                    <p>From HIIT to yoga, we offer a variety of fitness classes suitable for all levels.</p>
+                    <div class="service-cta">
+                        <span>Learn more</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+                
+                <!-- Nutrition Planning -->
+                <div class="glass-card service-card" onclick="openServiceModal('nutrition')">
+                    <div class="service-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <h3>Nutrition Planning</h3>
+                    <p>Get personalized nutrition advice and meal planning guidance from certified nutritionists.</p>
+                    <div class="service-cta">
+                        <span>Learn more</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+                
+                <!-- Meditation Sessions -->
+                <div class="glass-card service-card" onclick="openServiceModal('meditation')">
+                    <div class="service-icon">
+                        <i class="fas fa-meditation"></i>
+                    </div>
+                    <h3>Meditation Sessions</h3>
+                    <p>Join our guided meditation sessions to reduce stress and improve focus.</p>
+                    <div class="service-cta">
+                        <span>Learn more</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+                
+                <!-- Counseling Services -->
+                <div class="glass-card service-card" onclick="openServiceModal('counseling')">
+                    <div class="service-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3>Counseling Services</h3>
+                    <p>Confidential one-on-one counseling sessions with trained professionals.</p>
+                    <div class="service-cta">
+                        <span>Learn more</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+                
+                <!-- Outdoor Adventures -->
+                <div class="glass-card service-card" onclick="openServiceModal('outdoor')">
+                    <div class="service-icon">
+                        <i class="fas fa-hiking"></i>
+                    </div>
+                    <h3>Outdoor Adventures</h3>
+                    <p>Join us for hiking, rock climbing, and other outdoor activities throughout the semester.</p>
+                    <div class="service-cta">
+                        <span>Learn more</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+                
+                <!-- Wellness Workshops -->
+                <div class="glass-card service-card" onclick="openServiceModal('workshops')">
+                    <div class="service-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Wellness Workshops</h3>
+                    <p>Educational workshops on sleep hygiene, time management, and healthy relationships.</p>
+                    <div class="service-cta">
+                        <span>Learn more</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Service Modals -->
+    <!-- Fitness Modal -->
+    <div class="modal" id="fitness-modal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closeModal('fitness-modal')">
+                <i class="fas fa-times"></i>
+            </div>
+            
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-running"></i>
+                </div>
+                <div>
+                    <h2>Fitness Classes</h2>
+                    <p>Get fit, stay healthy, and have fun with our diverse fitness programs</p>
+                </div>
+            </div>
+            
+            <div class="modal-body">
+                <p>Our fitness classes are designed to accommodate all fitness levels, from beginners to advanced athletes. Our certified instructors will guide you through each session to ensure proper form and maximize results.</p>
+                
+                <div class="service-details">
+                    <div class="service-info">
+                        <h4>Class Types</h4>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> HIIT & Cardio</li>
+                            <li><i class="fas fa-check-circle"></i> Strength Training</li>
+                            <li><i class="fas fa-check-circle"></i> Yoga & Pilates</li>
+                            <li><i class="fas fa-check-circle"></i> Dance Fitness</li>
+                            <li><i class="fas fa-check-circle"></i> Senior Fitness</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-schedule">
+                        <h4>Class Schedule</h4>
+                        <div class="schedule-item">
+                            <span>Monday</span>
+                            <span>6:00 AM - 7:00 PM</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span>Tuesday</span>
+                            <span>6:00 AM - 7:00 PM</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span>Wednesday</span>
+                            <span>6:00 AM - 7:00 PM</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span>Thursday</span>
+                            <span>6:00 AM - 7:00 PM</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span>Friday</span>
+                            <span>6:00 AM - 6:00 PM</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span>Saturday</span>
+                            <span>8:00 AM - 2:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <h4>What to Bring</h4>
+                <p>Comfortable workout clothes, water bottle, towel, and your student ID. All equipment is provided, but you're welcome to bring your own yoga mat if preferred.</p>
+                
+                <div class="instructor">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=120&q=80" alt="Instructor" class="instructor-img">
+                    <div>
+                        <h4>Lead Instructor: Sarah Johnson</h4>
+                        <p>Certified personal trainer with 8 years of experience</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('fitness-modal')">Close</button>
+                
+            </div>
+        </div>
+    </div>
+    
+    <!-- Nutrition Modal -->
+    <div class="modal" id="nutrition-modal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closeModal('nutrition-modal')">
+                <i class="fas fa-times"></i>
+            </div>
+            
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-apple-alt"></i>
+                </div>
+                <div>
+                    <h2>Nutrition Planning</h2>
+                    <p>Fuel your body right for optimal health and performance</p>
+                </div>
+            </div>
+            
+            <div class="modal-body">
+                <p>Our nutrition services help you develop healthy eating habits that fit your lifestyle. Whether you're looking to manage weight, improve athletic performance, or address specific health concerns, our certified nutritionists are here to help.</p>
+                
+                <div class="service-details">
+                    <div class="service-info">
+                        <h4>Services Offered</h4>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> Personalized meal plans</li>
+                            <li><i class="fas fa-check-circle"></i> Nutrition counseling</li>
+                            <li><i class="fas fa-check-circle"></i> Grocery store tours</li>
+                            <li><i class="fas fa-check-circle"></i> Cooking demonstrations</li>
+                            <li><i class="fas fa-check-circle"></i> Dietary assessment</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-info">
+                        <h4>Specialties</h4>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> Sports nutrition</li>
+                            <li><i class="fas fa-check-circle"></i> Weight management</li>
+                            <li><i class="fas fa-check-circle"></i> Plant-based diets</li>
+                            <li><i class="fas fa-check-circle"></i> Food allergies & intolerances</li>
+                            <li><i class="fas fa-check-circle"></i> Eating disorder recovery support</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h4>Getting Started</h4>
+                <p>Schedule an initial consultation with one of our nutritionists. Please bring any recent medical reports and a 3-day food diary to your first appointment.</p>
+                
+                <div class="instructor">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=120&q=80" alt="Instructor" class="instructor-img">
+                    <div>
+                        <h4>Lead Nutritionist: Dr. Emily Roberts</h4>
+                        <p>PhD in Nutritional Sciences, Registered Dietitian</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('nutrition-modal')">Close</button>
+                
+            </div>
+        </div>
+    </div>
+    
+    <!-- Meditation Modal -->
+    <div class="modal" id="meditation-modal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closeModal('meditation-modal')">
+                <i class="fas fa-times"></i>
+            </div>
+            
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-meditation"></i>
+                </div>
+                <div>
+                    <h2>Meditation Sessions</h2>
+                    <p>Find peace and clarity through guided meditation practices</p>
+                </div>
+            </div>
+            
+            <div class="modal-body">
+                <p>Our meditation sessions are designed to help you reduce stress, improve focus, and develop mindfulness practices that you can incorporate into your daily life. All experience levels are welcome.</p>
+                
+                <div class="service-details">
+                    <div class="service-info">
+                        <h4>Meditation Styles</h4>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> Mindfulness Meditation</li>
+                            <li><i class="fas fa-check-circle"></i> Guided Visualization</li>
+                            <li><i class="fas fa-check-circle"></i> Loving-Kindness Meditation</li>
+                            <li><i class="fas fa-check-circle"></i> Body Scan Meditation</li>
+                            <li><i class="fas fa-check-circle"></i> Breath Awareness</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-schedule">
+                        <h4>Session Schedule</h4>
+                        <div class="schedule-item">
+                            <span>Monday</span>
+                            <span>7:00 PM - 8:00 PM</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span>Wednesday</span>
+                            <span>7:00 PM - 8:00 PM</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span>Friday</span>
+                            <span>5:00 PM - 6:00 PM</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span>Saturday</span>
+                            <span>9:00 AM - 10:00 AM</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span>Sunday</span>
+                            <span>4:00 PM - 5:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <h4>What to Expect</h4>
+                <p>Sessions begin with a brief introduction to the practice, followed by 30-40 minutes of guided meditation, and conclude with a sharing circle for those who wish to participate. Chairs, cushions, and mats are provided.</p>
+                
+                <div class="instructor">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=120&q=80" alt="Instructor" class="instructor-img">
+                    <div>
+                        <h4>Meditation Guide: Maya Sharma</h4>
+                        <p>Certified mindfulness instructor with 10 years of experience</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('meditation-modal')">Close</button>
+               
+            </div>
+        </div>
+    </div>
+    
+    <!-- Counseling Modal -->
+    <div class="modal" id="counseling-modal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closeModal('counseling-modal')">
+                <i class="fas fa-times"></i>
+            </div>
+            
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-hand-holding-heart"></i>
+                </div>
+                <div>
+                    <h2>Counseling Services</h2>
+                    <p>Professional support for your mental health and well-being</p>
+                </div>
+            </div>
+            
+            <div class="modal-body">
+                <p>Our counseling services provide a safe, confidential space to discuss personal challenges, mental health concerns, and life transitions. Our licensed therapists are here to support you through difficult times and help you develop coping strategies.</p>
+                
+                <div class="service-details">
+                    <div class="service-info">
+                        <h4>Services Offered</h4>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> Individual Therapy</li>
+                            <li><i class="fas fa-check-circle"></i> Group Therapy Sessions</li>
+                            <li><i class="fas fa-check-circle"></i> Crisis Intervention</li>
+                            <li><i class="fas fa-check-circle"></i> Stress Management</li>
+                            <li><i class="fas fa-check-circle"></i> Referral Services</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-info">
+                        <h4>Specialized Support</h4>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> Anxiety & Depression</li>
+                            <li><i class="fas fa-check-circle"></i> Relationship Issues</li>
+                            <li><i class="fas fa-check-circle"></i> Academic Stress</li>
+                            <li><i class="fas fa-check-circle"></i> Identity Exploration</li>
+                            <li><i class="fas fa-check-circle"></i> Trauma Recovery</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h4>Confidentiality</h4>
+                <p>All counseling sessions are completely confidential in accordance with professional ethical guidelines and state laws. Your privacy is our priority.</p>
+                
+                <h4>Getting Started</h4>
+                <p>Schedule an intake appointment to discuss your needs and determine the best approach for support. Emergency same-day appointments are available for urgent concerns.</p>
+                
+                <div class="instructor">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=120&q=80" alt="Counselor" class="instructor-img">
+                    <div>
+                        <h4>Lead Counselor: Dr. Robert Miller</h4>
+                        <p>Licensed Clinical Psychologist, PhD</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('counseling-modal')">Close</button>
+                
+            </div>
+        </div>
+    </div>
+    
+    <!-- Outdoor Adventures Modal -->
+    <div class="modal" id="outdoor-modal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closeModal('outdoor-modal')">
+                <i class="fas fa-times"></i>
+            </div>
+            
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-hiking"></i>
+                </div>
+                <div>
+                    <h2>Outdoor Adventures</h2>
+                    <p>Explore nature and challenge yourself with exciting outdoor activities</p>
+                </div>
+            </div>
+            
+            <div class="modal-body">
+                <p>Our outdoor adventure program offers opportunities to connect with nature, challenge yourself physically, and build community through shared experiences in the great outdoors. No prior experience is necessary for most trips.</p>
+                
+                <div class="service-details">
+                    <div class="service-info">
+                        <h4>Adventure Activities</h4>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> Hiking & Backpacking</li>
+                            <li><i class="fas fa-check-circle"></i> Rock Climbing</li>
+                            <li><i class="fas fa-check-circle"></i> Kayaking & Canoeing</li>
+                            <li><i class="fas fa-check-circle"></i> Camping Trips</li>
+                            <li><i class="fas fa-check-circle"></i> Snowshoeing (Winter)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-schedule">
+                        <h4>Upcoming Trips</h4>
+                        <div class="schedule-item">
+                            <span>Oct 28-29</span>
+                            <span>Fall Foliage Hike</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span>Nov 11</span>
+                            <span>Beginner Rock Climbing</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span>Nov 25</span>
+                            <span>Thanksgiving Camping</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span>Dec 9</span>
+                            <span>Winter Preparation Workshop</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <h4>What's Included</h4>
+                <p>All necessary equipment, transportation, trained guides, and most meals are included in trip costs. Financial assistance is available for students with need.</p>
+                
+                <h4>Preparation</h4>
+                <p>Prior to each trip, we offer orientation sessions to prepare participants physically and mentally for the adventure. A list of required personal items will be provided.</p>
+                
+                <div class="instructor">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=120&q=80" alt="Guide" class="instructor-img">
+                    <div>
+                        <h4>Adventure Guide: Alex Thompson</h4>
+                        <p>Wilderness First Responder Certified</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('outdoor-modal')">Close</button>
+                
+            </div>
+        </div>
+    </div>
+    
+    <!-- Workshops Modal -->
+    <div class="modal" id="workshops-modal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closeModal('workshops-modal')">
+                <i class="fas fa-times"></i>
+            </div>
+            
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div>
+                    <h2>Wellness Workshops</h2>
+                    <p>Educational sessions to enhance your well-being knowledge</p>
+                </div>
+            </div>
+            
+            <div class="modal-body">
+                <p>Our wellness workshops provide practical knowledge and skills to help you thrive in college and beyond. These interactive sessions cover a wide range of topics relevant to student life and long-term well-being.</p>
+                
+                <div class="service-details">
+                    <div class="service-info">
+                        <h4>Workshop Topics</h4>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> Sleep Science & Hygiene</li>
+                            <li><i class="fas fa-check-circle"></i> Time Management Strategies</li>
+                            <li><i class="fas fa-check-circle"></i> Healthy Relationship Building</li>
+                            <li><i class="fas fa-check-circle"></i> Financial Wellness</li>
+                            <li><i class="fas fa-check-circle"></i> Digital Detox & Mindfulness</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-schedule">
+                        <h4>Upcoming Workshops</h4>
+                        <div class="schedule-item">
+                            <span>Oct 30</span>
+                            <span>Sleep Better, Study Better</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span>Nov 6</span>
+                            <span>Time Management for Students</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span>Nov 13</span>
+                            <span>Building Healthy Relationships</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span>Nov 20</span>
+                            <span>Financial Literacy 101</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <h4>Workshop Format</h4>
+                <p>Most workshops are 60-90 minutes long and include a presentation, interactive activities, and Q&A session. Materials and resources are provided to all participants.</p>
+                
+                <h4>Who Should Attend</h4>
+                <p>These workshops are open to all students regardless of experience level. Many students attend multiple workshops throughout their college career.</p>
+                
+                <div class="instructor">
+                    <img src="https://images.unsplash.com/photo-1584697964358-3e14ca57658b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=120&q=80" alt="Facilitator" class="instructor-img">
+                    <div>
+                        <h4>Workshop Facilitator: Jessica Williams</h4>
+                        <p>MA in Health Education, Certified Wellness Coach</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('workshops-modal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div>
+                <a href="#" class="footer-logo">
+                    <i class="fas fa-heartbeat"></i>
+                    Wellness Club
+                </a>
+                <p>Promoting health and wellness for university students since 2015.</p>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="https://x.com/" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.linkedin.com/" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="membership.html">Membership</a></li>
+                    <li><a href="event.html">Events</a></li>
+                    <li><a href="service.html">Services</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4>Contact Info</h4>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i> Student Union Building, Room 304</li>
+                    <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                    <li><i class="fas fa-envelope"></i> wellness@university.edu</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="container copyright">
+            <p>&copy; 2023 University Health & Wellness Club. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        //hamburger menu toggle
+        // Mobile navigation toggle
+        document.getElementById('hamburger').addEventListener('click', function() {
+            document.getElementById('nav-menu').classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav-menu').classList.remove('active');
+            });
+        });
+
+        // Open service modal
+        function openServiceModal(service) {
+            const modal = document.getElementById(`${service}-modal`);
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+        
+        // Close modal
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('open');
+            document.body.style.overflow = 'auto'; // Enable scrolling
+        }
+        
+        // Close modal when clicking outside content
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('open');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.classList.remove('open');
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+</html>

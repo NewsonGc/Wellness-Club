@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonials - Health & Wellness Club</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="main.css">
+    <style>
+
+        
+
+        /* .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--green-primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--green-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background-color: var(--blue-calm);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--blue-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            transition: transform 0.3s ease;
+        } */
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--green-primary);
+            border-radius: 2px;
+        }
+
+        /* Testimonials Styles */
+        .testimonials-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .testimonials-track {
+            display: flex;
+            transition: transform 0.5s ease;
+            padding: 1rem;
+        }
+
+        .testimonial-slide {
+            flex: 0 0 calc(100% - 2rem);
+            padding: 1rem;
+            min-width: 0;
+        }
+
+        @media (min-width: 768px) {
+            .testimonial-slide {
+                flex: 0 0 calc(50% - 2rem);
+            }
+        }
+
+        @media (min-width: 992px) {
+            .testimonial-slide {
+                flex: 0 0 calc(33.333% - 2rem);
+            }
+        }
+        
+        .testimonial-card {
+            padding: 2rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            font-size: 4rem;
+            color: var(--green-primary);
+            opacity: 0.2;
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .testimonial-content {
+            flex-grow: 1;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 1rem;
+            border: 3px solid var(--glass-border);
+        }
+
+        .testimonial-info h4 {
+            margin-bottom: 0.2rem;
+            color: var(--green-primary);
+        }
+
+        .testimonial-info p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .testimonial-rating {
+            color: var(--orange-energy);
+            margin-bottom: 1rem;
+        }
+
+        /* Testimonial Navigation */
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+
+        .testimonial-dots {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-dot.active {
+            background: var(--green-primary);
+            transform: scale(1.2);
+        }
+
+        .testimonial-arrow {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-arrow:hover {
+            background: var(--green-primary);
+            color: white;
+        }
+
+        /* Review Form Styles */
+        .review-form-container {
+            max-width: 800px;
+            margin: 3rem auto;
+            display: none;
+        }
+
+        .review-form-container.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--green-primary);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .rating-input {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .rating-star {
+            font-size: 2rem;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .rating-star.active,
+        .rating-star:hover {
+            color: var(--orange-energy);
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* Success Message */
+        .success-message {
+            text-align: center;
+            padding: 2rem;
+            background-color: rgba(46, 204, 113, 0.1);
+            border-radius: 8px;
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .testimonial-card {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .testimonial-card {
+                padding: 1.5rem;
+            }
+            
+            .testimonial-avatar {
+                width: 50px;
+                height: 50px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .testimonial-slide {
+                flex: 0 0 calc(100% - 1rem);
+            }
+            
+            .testimonial-nav {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-heartbeat"></i>
+                Wellness Club
+            </a>
+            
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="membership.html" class="nav-link">Membership</a></li>
+                <li><a href="event.html" class="nav-link">Events</a></li>
+                <li><a href="service.html" class="nav-link">Services</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="testimonials.html" class="nav-link">Testimonials</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Testimonials Section -->
+        <section id="testimonials">
+            <div class="section-title">
+                <h2>What Our Members Say</h2>
+                <p>Hear from students who have transformed their wellness journey with us</p>
+            </div>
+            
+            <div class="testimonials-container">
+                <div class="testimonials-track" id="testimonials-track">
+                    <!-- Testimonials will be loaded here -->
+                </div>
+                
+                <!-- Navigation -->
+                <div class="testimonial-nav">
+                    <div class="testimonial-arrow" id="prev-testimonial">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                    
+                    <div class="testimonial-dots" id="testimonial-dots">
+                        <!-- Dots will be generated by JavaScript -->
+                    </div>
+                    
+                    <div class="testimonial-arrow" id="next-testimonial">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <button id="add-review-btn" class="btn btn-primary">Share Your Experience</button>
+            </div>
+
+            <!-- Review Form -->
+            <div class="review-form-container glass-card" id="review-form">
+                <h3>Share Your Experience</h3>
+                <form id="testimonial-form">
+                    <div class="form-group">
+                        <label for="user-name">Your Name</label>
+                        <input type="text" id="user-name" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="user-major">Your Major/Position</label>
+                        <input type="text" id="user-major" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Your Rating</label>
+                        <div class="rating-input" id="rating-stars">
+                            <i class="far fa-star rating-star" data-value="1"></i>
+                            <i class="far fa-star rating-star" data-value="2"></i>
+                            <i class="far fa-star rating-star" data-value="3"></i>
+                            <i class="far fa-star rating-star" data-value="4"></i>
+                            <i class="far fa-star rating-star" data-value="5"></i>
+                        </div>
+                        <input type="hidden" id="user-rating" value="0" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="user-testimonial">Your Testimonial</label>
+                        <textarea id="user-testimonial" class="form-control" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="user-avatar">Avatar URL (optional)</label>
+                        <input type="url" id="user-avatar" class="form-control" placeholder="https://example.com/avatar.jpg">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" id="cancel-review" class="btn btn-secondary">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Submit Review</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Success Message -->
+            <div class="success-message glass-card" id="success-message">
+                <h3>Thank You for Your Feedback!</h3>
+                <p>Your review has been submitted successfully and will be displayed below.</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div>
+                <a href="#" class="footer-logo">
+                    <i class="fas fa-heartbeat"></i>
+                    Wellness Club
+                </a>
+                <p>Promoting health and wellness for university students since 2015.</p>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="https://x.com/" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.linkedin.com/" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="membership.html">Membership</a></li>
+                    <li><a href="event.html">Events</a></li>
+                    <li><a href="service.html">Services</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4>Contact Info</h4>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i> Student Union Building, Room 304</li>
+                    <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                    <li><i class="fas fa-envelope"></i> wellness@university.edu</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="container copyright">
+            <p>&copy; 2023 University Health & Wellness Club. All rights reserved.</p>
+        </div>
+    </footer>
+
+    </div>
+
+    <script>
+
+
+        // hamburger menu
+        // Mobile navigation toggle
+        document.getElementById('hamburger').addEventListener('click', function() {
+            document.getElementById('nav-menu').classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav-menu').classList.remove('active');
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const track = document.getElementById('testimonials-track');
+            const prevBtn = document.getElementById('prev-testimonial');
+            const nextBtn = document.getElementById('next-testimonial');
+            const dotsContainer = document.getElementById('testimonial-dots');
+            const addReviewBtn = document.getElementById('add-review-btn');
+            const reviewForm = document.getElementById('review-form');
+            const testimonialForm = document.getElementById('testimonial-form');
+            const cancelReviewBtn = document.getElementById('cancel-review');
+            const successMessage = document.getElementById('success-message');
+            const ratingStars = document.querySelectorAll('.rating-star');
+            const userRatingInput = document.getElementById('user-rating');
+            
+            let testimonials = [];
+            let currentIndex = 0;
+            let slideWidth = 0;
+            let slidesPerView = calculateSlidesPerView();
+            
+            // Initialize the testimonials from localStorage or default data
+            function initializeTestimonials() {
+                const storedTestimonials = localStorage.getItem('wellnessClubTestimonials');
+                
+                if (storedTestimonials) {
+                    testimonials = JSON.parse(storedTestimonials);
+                } else {
+                    // Default testimonials
+                    testimonials = [
+                        {
+                            name: "Jennifer Lopez",
+                            major: "Senior Biology Major",
+                            rating: 5,
+                            content: "\"Joining the Wellness Club transformed my college experience. I've made friends, learned how to manage stress, and finally found a workout routine I enjoy! The nutrition workshops completely changed how I think about food.\"",
+                            avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+                        },
+                        {
+                            name: "Michael Chen",
+                            major: "Graduate Computer Science",
+                            rating: 5,
+                            content: "\"The meditation sessions helped me cope with academic pressure. I'm sleeping better and my focus has improved significantly. The trainers are knowledgeable and the community is so supportive!\"",
+                            avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+                        },
+                        {
+                            name: "Sarah Johnson",
+                            major: "Psychology Major",
+                            rating: 4.5,
+                            content: "\"I was hesitant at first, but the free trial session convinced me. The yoga classes are incredible, and I've met amazing people. My energy levels have never been better, even during finals week!\"",
+                            avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+                        },
+                        {
+                            name: "David Wilson",
+                            major: "Business Administration",
+                            rating: 5,
+                            content: "\"The personalized fitness plan I received was a game-changer. I've lost 15 pounds and gained so much confidence. The nutrition guidance helped me make sustainable changes to my diet.\"",
+                            avatar: "https://images.unsplash.com/photo-1552058544-f2b08422138a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+                        },
+                        {
+                            name: "Priya Sharma",
+                            major: "International Student - India",
+                            rating: 5,
+                            content: "\"As an international student, the Wellness Club helped me find a home away from home. The community is inclusive and welcoming. The stress management workshops taught me techniques I'll use for life.\"",
+                            avatar: "https://images.unsplash.com/photo-1567532939604-b6b5b0db1604?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+                        },
+                        {
+                            name: "Emily Rodriguez",
+                            major: "Environmental Science",
+                            rating: 4,
+                            content: "\"The outdoor adventures were exactly what I needed to break from my study routine. Hiking with club members every month has become my favorite activity. I've discovered beautiful trails around campus.\"",
+                            avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+                        }
+                    ];
+                    // Save default testimonials to localStorage
+                    localStorage.setItem('wellnessClubTestimonials', JSON.stringify(testimonials));
+                }
+                
+                renderTestimonials();
+            }
+            
+            // Render testimonials in the carousel
+            function renderTestimonials() {
+                track.innerHTML = '';
+                
+                testimonials.forEach(testimonial => {
+                    const slide = document.createElement('div');
+                    slide.className = 'testimonial-slide';
+                    
+                    // Generate star rating HTML
+                    let starsHtml = '';
+                    const fullStars = Math.floor(testimonial.rating);
+                    const hasHalfStar = testimonial.rating % 1 !== 0;
+                    
+                    for (let i = 1; i <= 5; i++) {
+                        if (i <= fullStars) {
+                            starsHtml += '<i class="fas fa-star"></i>';
+                        } else if (i === fullStars + 1 && hasHalfStar) {
+                            starsHtml += '<i class="fas fa-star-half-alt"></i>';
+                        } else {
+                            starsHtml += '<i class="far fa-star"></i>';
+                        }
+                    }
+                    
+                    slide.innerHTML = `
+                        <div class="glass-card testimonial-card">
+                            <div class="testimonial-rating">
+                                ${starsHtml}
+                            </div>
+                            <div class="testimonial-content">
+                                <p>${testimonial.content}</p>
+                            </div>
+                            <div class="testimonial-author">
+                                <img src="${testimonial.avatar}" alt="${testimonial.name}" class="testimonial-avatar">
+                                <div class="testimonial-info">
+                                    <h4>${testimonial.name}</h4>
+                                    <p>${testimonial.major}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    track.appendChild(slide);
+                });
+                
+                // After rendering, set up the carousel
+                setTimeout(setupCarousel, 100);
+            }
+            
+            // Set up carousel functionality
+            function setupCarousel() {
+                const slides = document.querySelectorAll('.testimonial-slide');
+                if (slides.length === 0) return;
+                
+                slideWidth = slides[0].getBoundingClientRect().width;
+                slidesPerView = calculateSlidesPerView();
+                
+                // Clear existing dots
+                dotsContainer.innerHTML = '';
+                
+                // Create dots based on number of slides
+                const dotCount = Math.ceil(slides.length / slidesPerView);
+                for (let i = 0; i < dotCount; i++) {
+                    const dot = document.createElement('div');
+                    dot.classList.add('testimonial-dot');
+                    if (i === 0) dot.classList.add('active');
+                    dot.addEventListener('click', () => moveToSlide(i));
+                    dotsContainer.appendChild(dot);
+                }
+                
+                moveToSlide(currentIndex);
+            }
+            
+            // Calculate how many slides to show based on screen width
+            function calculateSlidesPerView() {
+                if (window.innerWidth >= 992) return 3;
+                if (window.innerWidth >= 768) return 2;
+                return 1;
+            }
+            
+            // Move to specific slide
+            function moveToSlide(index) {
+                const slides = document.querySelectorAll('.testimonial-slide');
+                if (slides.length === 0) return;
+                
+                // Ensure index is within bounds
+                const maxIndex = Math.ceil(slides.length / slidesPerView) - 1;
+                currentIndex = Math.max(0, Math.min(index, maxIndex));
+                
+                // Calculate transform value
+                const transformValue = -currentIndex * slideWidth * slidesPerView;
+                track.style.transform = `translateX(${transformValue}px)`;
+                
+                // Update active dot
+                updateDots();
+            }
+            
+            // Update active dot
+            function updateDots() {
+                const dots = document.querySelectorAll('.testimonial-dot');
+                dots.forEach((dot, index) => {
+                    if (index === currentIndex) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Next slide
+            nextBtn.addEventListener('click', () => {
+                const slides = document.querySelectorAll('.testimonial-slide');
+                if (slides.length === 0) return;
+                
+                const maxIndex = Math.ceil(slides.length / slidesPerView) - 1;
+                if (currentIndex < maxIndex) {
+                    moveToSlide(currentIndex + 1);
+                } else {
+                    moveToSlide(0); // Loop to beginning
+                }
+            });
+            
+            // Previous slide
+            prevBtn.addEventListener('click', () => {
+                const slides = document.querySelectorAll('.testimonial-slide');
+                if (slides.length === 0) return;
+                
+                const maxIndex = Math.ceil(slides.length / slidesPerView) - 1;
+                if (currentIndex > 0) {
+                    moveToSlide(currentIndex - 1);
+                } else {
+                    moveToSlide(maxIndex); // Loop to end
+                }
+            });
+            
+            // Rating stars interaction
+            ratingStars.forEach(star => {
+                star.addEventListener('click', () => {
+                    const ratingValue = parseInt(star.getAttribute('data-value'));
+                    userRatingInput.value = ratingValue;
+                    
+                    // Update star display
+                    ratingStars.forEach(s => {
+                        const starValue = parseInt(s.getAttribute('data-value'));
+                        if (starValue <= ratingValue) {
+                            s.classList.remove('far');
+                            s.classList.add('fas');
+                        } else {
+                            s.classList.remove('fas');
+                            s.classList.add('far');
+                        }
+                    });
+                });
+                
+                star.addEventListener('mouseover', () => {
+                    const hoverValue = parseInt(star.getAttribute('data-value'));
+                    
+                    ratingStars.forEach(s => {
+                        const starValue = parseInt(s.getAttribute('data-value'));
+                        if (starValue <= hoverValue) {
+                            s.style.color = 'var(--orange-energy)';
+                        } else {
+                            s.style.color = '#ddd';
+                        }
+                    });
+                });
+                
+                star.addEventListener('mouseout', () => {
+                    const currentRating = parseInt(userRatingInput.value);
+                    
+                    ratingStars.forEach(s => {
+                        const starValue = parseInt(s.getAttribute('data-value'));
+                        if (currentRating > 0) {
+                            if (starValue <= currentRating) {
+                                s.style.color = 'var(--orange-energy)';
+                            } else {
+                                s.style.color = '#ddd';
+                            }
+                        } else {
+                            s.style.color = '#ddd';
+                        }
+                    });
+                });
+            });
+            
+            // Show review form
+            addReviewBtn.addEventListener('click', () => {
+                reviewForm.classList.add('active');
+                addReviewBtn.style.display = 'none';
+            });
+            
+            // Cancel review
+            cancelReviewBtn.addEventListener('click', () => {
+                reviewForm.classList.remove('active');
+                successMessage.classList.remove('active');
+                addReviewBtn.style.display = 'inline-block';
+                testimonialForm.reset();
+                
+                // Reset stars
+                ratingStars.forEach(star => {
+                    star.classList.remove('fas');
+                    star.classList.add('far');
+                    star.style.color = '#ddd';
+                });
+                userRatingInput.value = '0';
+            });
+            
+            // Handle form submission
+            testimonialForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('user-name').value;
+                const major = document.getElementById('user-major').value;
+                const rating = parseInt(document.getElementById('user-rating').value);
+                const content = document.getElementById('user-testimonial').value;
+                let avatar = document.getElementById('user-avatar').value;
+                
+                // Use default avatar if none provided
+                if (!avatar) {
+                    avatar = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80";
+                }
+                
+                // Create new testimonial object
+                const newTestimonial = {
+                    name,
+                    major,
+                    rating,
+                    content: `"${content}"`,
+                    avatar
+                };
+                
+                // Add to testimonials array
+                testimonials.push(newTestimonial);
+                
+                // Save to localStorage
+                localStorage.setItem('wellnessClubTestimonials', JSON.stringify(testimonials));
+                
+                // Reset form
+                testimonialForm.reset();
+                
+                // Hide form and show success message
+                reviewForm.classList.remove('active');
+                successMessage.classList.add('active');
+                
+                // Re-render testimonials
+                renderTestimonials();
+                
+                // Hide success message after 5 seconds and show the button again
+                setTimeout(() => {
+                    successMessage.classList.remove('active');
+                    addReviewBtn.style.display = 'inline-block';
+                }, 5000);
+            });
+            
+            // Update on window resize
+            window.addEventListener('resize', () => {
+                const slides = document.querySelectorAll('.testimonial-slide');
+                if (slides.length > 0) {
+                    slideWidth = slides[0].getBoundingClientRect().width;
+                    slidesPerView = calculateSlidesPerView();
+                    setupCarousel();
+                }
+            });
+            
+            // Initialize the page
+            initializeTestimonials();
+        });
+    </script>
+</body>
+</html>

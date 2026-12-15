@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Registration - Health & Wellness Club</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --green-primary: #2ecc71;
+            --green-dark: #27ae60;
+            --blue-calm: #3498db;
+            --blue-dark: #2980b9;
+            --orange-energy: #e67e22;
+            --orange-dark: #d35400;
+            --white: #ffffff;
+            --gray-light: #f9f9f9;
+            --gray: #95a5a6;
+            --dark: #2c3e50;
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--green-primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--green-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background-color: var(--blue-calm);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--blue-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--green-primary);
+            border-radius: 2px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            color: var(--blue-calm);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-button i {
+            margin-right: 0.5rem;
+        }
+
+        /* Membership Tiers */
+        .membership-tiers {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .tier-card {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tier-card.selected {
+            border: 2px solid var(--green-primary);
+            transform: scale(1.03);
+        }
+
+        .tier-card h3 {
+            color: var(--green-primary);
+        }
+
+        .tier-card .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 1rem 0;
+            color: var(--blue-calm);
+        }
+
+        .tier-features {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+
+        .tier-features li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .tier-features i {
+            margin-right: 0.5rem;
+            width: 20px;
+        }
+
+        .fa-check-circle {
+            color: var(--green-primary);
+        }
+
+        .fa-times-circle {
+            color: var(--gray);
+        }
+
+        /* Registration Form */
+        .registration-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .form-container {
+            padding: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--blue-calm);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Payment Section */
+        .payment-methods {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .payment-method {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method.selected {
+            border-color: var(--green-primary);
+            background: rgba(46, 204, 113, 0.1);
+        }
+
+        .payment-method i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-form {
+            margin-top: 1.5rem;
+        }
+
+        .card-input-group {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Summary Section */
+        .summary-container {
+            padding: 1.5rem;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--green-primary);
+        }
+
+        /* Confirmation */
+        .confirmation {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .confirmation i {
+            font-size: 4rem;
+            color: var(--green-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .member-id {
+            background: var(--green-primary);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 1rem 0;
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .registration-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .membership-tiers {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-methods {
+                flex-direction: column;
+            }
+            
+            .card-input-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn {
+                padding: 10px 22px;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Membership Tiers Selection -->
+        <div id="tier-selection">
+            <a href="membership.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> Back to Wellness Club
+            </a>
+            
+            <div class="section-title">
+                <h2>Choose Your Membership</h2>
+                <p>Select the plan that works best for you</p>
+            </div>
+            
+            <div class="membership-tiers">
+                <div class="glass-card tier-card" onclick="selectTier('basic')">
+                    <h3>Basic</h3>
+                    <div class="price">$1/semester</div>
+                    <ul class="tier-features">
+                        <li><i class="fas fa-check-circle"></i> Access to weekly newsletter</li>
+                        <li><i class="fas fa-check-circle"></i> Free workshops</li>
+                        <li><i class="fas fa-times-circle"></i> Fitness classes</li>
+                        <li><i class="fas fa-times-circle"></i> Personal coaching</li>
+                        <li><i class="fas fa-times-circle"></i> Exclusive events</li>
+                    </ul>
+                    <button class="btn btn-primary">Select Plan</button>
+                </div>
+                
+                <div class="glass-card tier-card" onclick="selectTier('premium')">
+                    <h3>Premium</h3>
+                    <div class="price">$29/semester</div>
+                    <ul class="tier-features">
+                        <li><i class="fas fa-check-circle"></i> All Basic benefits</li>
+                        <li><i class="fas fa-check-circle"></i> Unlimited fitness classes</li>
+                        <li><i class="fas fa-check-circle"></i> Nutrition planning</li>
+                        <li><i class="fas fa-check-circle"></i> Workshop materials</li>
+                        <li><i class="fas fa-times-circle"></i> Personal coaching</li>
+                    </ul>
+                    <button class="btn btn-primary">Select Plan</button>
+                </div>
+                
+                <div class="glass-card tier-card" onclick="selectTier('elite')">
+                    <h3>Elite</h3>
+                    <div class="price">$49/semester</div>
+                    <ul class="tier-features">
+                        <li><i class="fas fa-check-circle"></i> All Premium benefits</li>
+                        <li><i class="fas fa-check-circle"></i> One-on-one coaching</li>
+                        <li><i class="fas fa-check-circle"></i> Exclusive events</li>
+                        <li><i class="fas fa-check-circle"></i> Wellness retreat discounts</li>
+                        <li><i class="fas fa-check-circle"></i> Personalized fitness plan</li>
+                    </ul>
+                    <button class="btn btn-primary">Select Plan</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Registration Form (Initially Hidden) -->
+        <div id="registration-form" style="display: none;">
+            <a href="#" class="back-button" onclick="backToTierSelection()">
+                <i class="fas fa-arrow-left"></i> Back to Plans
+            </a>
+            
+            <div class="section-title">
+                <h2>Complete Your Registration</h2>
+                <p>Become a member of our Wellness Club</p>
+            </div>
+            
+            <div class="registration-container">
+                <div class="glass-card form-container">
+                    <h3>Personal Information</h3>
+                    <form id="member-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="first-name" class="form-label">First Name</label>
+                                <input type="text" id="first-name" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="last-name" class="form-label">Last Name</label>
+                                <input type="text" id="last-name" class="form-input" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" id="email" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="student-id" class="form-label">Student ID</label>
+                            <input type="text" id="student-id" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" id="phone" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="dob" class="form-label">Date of Birth</label>
+                                <input type="date" id="dob" class="form-input">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="gender" class="form-label">Gender</label>
+                            <select id="gender" class="form-select">
+                                <option value="">Select gender</option>
+                                <option value="female">Female</option>
+                                <option value="male">Male</option>
+                                <option value="non-binary">Non-binary</option>
+                                <option value="other">Other</option>
+                                <option value="prefer-not-to-say">Prefer not to say</option>
+                            </select>
+                        </div>
+                        
+                        <h3 style="margin-top: 2rem;">Health Information</h3>
+                        <div class="form-group">
+                            <label for="health-concerns" class="form-label">Health Concerns or Conditions</label>
+                            <textarea id="health-concerns" class="form-textarea" rows="3" placeholder="List any health concerns or conditions we should be aware of..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fitness-goals" class="form-label">Fitness Goals</label>
+                            <textarea id="fitness-goals" class="form-textarea" rows="3" placeholder="What are your primary health and wellness goals?"></textarea>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="glass-card summary-container">
+                    <h3>Order Summary</h3>
+                    <div id="order-summary">
+                        <div class="summary-item">
+                            <span>Membership Tier:</span>
+                            <span id="summary-tier">Premium</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Duration:</span>
+                            <span>1 Semester</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Membership Fee:</span>
+                            <span id="summary-price">$29.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Registration Fee:</span>
+                            <span>$0.00</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Total:</span>
+                            <span id="summary-total">$29.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-section" style="margin-top: 2.5rem;">
+                        <h3>Payment Method</h3>
+                        
+                        <div class="payment-methods">
+                            <div class="payment-method selected" onclick="selectPayment('card')">
+                                <i class="fas fa-credit-card"></i>
+                                <div>Credit Card</div>
+                            </div>
+                            <div class="payment-method" onclick="selectPayment('paypal')">
+                                <i class="fab fa-paypal"></i>
+                                <div>PayPal</div>
+                            </div>
+                            <div class="payment-method" onclick="selectPayment('venmo')">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <div>Venmo</div>
+                            </div>
+                        </div>
+                        
+                        <div id="card-payment" class="payment-form">
+                            <div class="form-group">
+                                <label for="card-number" class="form-label">Card Number</label>
+                                <input type="text" id="card-number" class="form-input" placeholder="1234 5678 9012 3456">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="card-name" class="form-label">Name on Card</label>
+                                <input type="text" id="card-name" class="form-input">
+                            </div>
+                            
+                            <div class="card-input-group">
+                                <div class="form-group">
+                                    <label for="card-expiry" class="form-label">Expiration Date</label>
+                                    <input type="text" id="card-expiry" class="form-input" placeholder="MM/YY">
+                                </div>
+                                <div class="form-group">
+                                    <label for="card-cvc" class="form-label">CVC</label>
+                                    <input type="text" id="card-cvc" class="form-input" placeholder="123">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="other-payment" class="payment-form" style="display: none;">
+                            <p>You will be redirected to complete your payment after submitting the registration form.</p>
+                        </div>
+                        
+                        <div classform-group style="margin-top: 1.5rem;">
+                            <label class="form-label">
+                                <input type="checkbox" required> I agree to the <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;" onclick="completeRegistration()">Complete Registration</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Confirmation View (Initially Hidden) -->
+        <div id="confirmation-view" style="display: none;">
+            <div class="glass-card confirmation">
+                <i class="fas fa-check-circle"></i>
+                <h2>Welcome to the Wellness Club!</h2>
+                <p>Your registration was successful. We're excited to have you as a member!</p>
+                
+                <div class="member-id">
+                    Member ID: <span id="member-id">WC2023-98765</span>
+                </div>
+                
+                <div class="confirmation-details" style="text-align: left; max-width: 400px; margin: 1.5rem auto;">
+                    <p><strong>Membership Tier:</strong> <span id="confirm-tier">Premium</span></p>
+                    <p><strong>Duration:</strong> <span>Spring 2023 Semester</span></p>
+                    <p><strong>Total Paid:</strong> <span id="confirm-price">$29.00</span></p>
+                    <p><strong>Email:</strong> <span id="confirm-email">user@example.com</span></p>
+                </div>
+                
+                <p>We've sent a confirmation email with your membership details. You'll receive your membership card within 5-7 business days.</p>
+                
+                <div style="margin-top: 2rem;">
+                    <button class="btn btn-secondary" onclick="backToTierSelection()">Back to Membership</button>
+                    <button class="btn btn-primary" onclick="goToDashboard()">Member Dashboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Membership data
+        const membershipTiers = {
+            basic: {
+                name: "Basic",
+                price: 1,
+                duration: "1 semester"
+            },
+            premium: {
+                name: "Premium",
+                price: 29,
+                duration: "1 semester"
+            },
+            elite: {
+                name: "Elite",
+                price: 49,
+                duration: "1 semester"
+            }
+        };
+        
+        let selectedTier = "";
+        let selectedPayment = "card";
+        
+        // Select membership tier
+        function selectTier(tier) {
+            selectedTier = tier;
+            
+            // Remove selected class from all cards
+            document.querySelectorAll('.tier-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked card
+            event.currentTarget.classList.add('selected');
+            
+            // Update order summary
+            document.getElementById('summary-tier').textContent = membershipTiers[tier].name;
+            document.getElementById('summary-price').textContent = `$${membershipTiers[tier].price.toFixed(2)}`;
+            document.getElementById('summary-total').textContent = `$${membershipTiers[tier].price.toFixed(2)}`;
+            
+            // Show registration form after a brief delay
+            setTimeout(() => {
+                document.getElementById('tier-selection').style.display = 'none';
+                document.getElementById('registration-form').style.display = 'block';
+                document.getElementById('confirmation-view').style.display = 'none';
+            }, 300);
+        }
+        
+        // Go back to tier selection
+        function backToTierSelection() {
+            document.getElementById('tier-selection').style.display = 'block';
+            document.getElementById('registration-form').style.display = 'none';
+            document.getElementById('confirmation-view').style.display = 'none';
+        }
+        
+        // Select payment method
+        function selectPayment(method) {
+            selectedPayment = method;
+            
+            // Update UI
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+            
+            // Show appropriate form
+            if (method === 'card') {
+                document.getElementById('card-payment').style.display = 'block';
+                document.getElementById('other-payment').style.display = 'none';
+            } else {
+                document.getElementById('card-payment').style.display = 'none';
+                document.getElementById('other-payment').style.display = 'block';
+            }
+        }
+        
+        // Complete registration
+        function completeRegistration() {
+            // Validate form
+            const form = document.getElementById('member-form');
+            if (!form.checkValidity()) {
+                alert("Please fill out all required fields.");
+                return;
+            }
+            
+            // Update confirmation details
+            document.getElementById('confirm-tier').textContent = membershipTiers[selectedTier].name;
+            document.getElementById('confirm-price').textContent = `$${membershipTiers[selectedTier].price.toFixed(2)}`;
+            document.getElementById('confirm-email').textContent = document.getElementById('email').value;
+            
+            // Generate random member ID
+            const randomId = 'WC2023-' + Math.floor(10000 + Math.random() * 90000);
+            document.getElementById('member-id').textContent = randomId;
+            
+            // Show confirmation
+            document.getElementById('tier-selection').style.display = 'none';
+            document.getElementById('registration-form').style.display = 'none';
+            document.getElementById('confirmation-view').style.display = 'block';
+        }
+        
+        // Go to member dashboard
+        function goToDashboard() {
+            alert("This would redirect to the member dashboard in a real implementation.");
+        }
+        
+        // Initialize page
+        backToTierSelection();
+    </script>
+</body>
+</html>
